@@ -57,6 +57,24 @@ export const DELOAD_AFTER = { linear: 3, greyskull: 1, double: 3, triple: 3, tim
 export const DELOAD_FACTOR_MIN = 0.5
 export const DELOAD_FACTOR_MAX = 0.95
 
+// Coming back after a break: two weeks or more since an exercise was last done (in any routine)
+// and the first session back opens lighter, 90 % of the last weight, or 85 % after four weeks
+// or more. Strength fades slowly, but tendons, technique and the soreness of a first session
+// back do not care about that, and a missed comeback session costs more than an easy one.
+export const COMEBACK_DAYS = 14
+export const COMEBACK_LONG_DAYS = 28
+export function comebackFactor(days) {
+  if (!(days >= COMEBACK_DAYS)) return null
+  return days >= COMEBACK_LONG_DAYS ? 0.85 : 0.9
+}
+/** Whole days from ISO date `from` to ISO date `to` (both YYYY-MM-DD), or 0 when unreadable. */
+export function daysBetweenISO(from, to) {
+  const a = Date.parse(String(from || '').slice(0, 10) + 'T00:00:00Z')
+  const b = Date.parse(String(to || '').slice(0, 10) + 'T00:00:00Z')
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return 0
+  return Math.round((b - a) / 86400000)
+}
+
 export function isValidDeloadFactor(value) {
   const factor = Number(value)
   return Number.isFinite(factor) && factor >= DELOAD_FACTOR_MIN && factor <= DELOAD_FACTOR_MAX
@@ -448,7 +466,7 @@ export function stallCount(sessions, policy) {
  * planned sessions from the last session, in which case the rows keep last time's (see
  * startsFromLast in session-start.js).
  */
-export function nextPrescription(S, cfg, routine) {
+export function nextPrescription(S, cfg, routine, { today } = {}) {
   const mode = modeOf(cfg)
   const policy = policyFor(cfg, routine, mode, profileRule(S))
   const unit = S.unit || 'kg'
@@ -589,6 +607,27 @@ export function nextPrescription(S, cfg, routine) {
   // There is nothing to progress from, so it asks for the weight: the plan's, when it has one.
   // Only a bar, a bell, a stack or a sled gets here; an ab wheel at 0 climbed reps above.
   if (w <= 0) return { policy, kind: 'hold', ...(cfg.weight > 0 ? { weight: cfg.weight } : {}), why: ['No weight logged last time. Enter what you lift and progression takes it from there.'] }
+
+  // The first session back after a break (COMEBACK_DAYS) opens lighter, whatever the policy
+  // would have said: a raise earned a month ago is not one to take on cold. Only loaded rep
+  // work, only when the caller says what day it is (session-start passes the workout's date),
+  // and the gap is from the exercise's last session in any routine, so doing it elsewhere in
+  // between is not a break. The session after judges the lighter weight as usual.
+  if (today && mode === 'reps' && !assisted) {
+    const any = sessionsIn(S, cfg.id, cfg, null).filter(s => s.mode === mode)
+    const lastD = [last.d, ...any.map(s => s.d)].filter(Boolean).sort().pop()
+    const gap = daysBetweenISO(lastD, today)
+    const factor = comebackFactor(gap)
+    if (factor) {
+      const weight = owned ? ownedDeload(owned, w, factor) : deloadTo(w, inc, factor)
+      if (weight > 0 && weight < w) {
+        const why = ['{0} days since you last did this, so ease back in at {1} {2} and build up again.', gap, weight, unit]
+        if (triple) return { policy, kind: 'comeback', weight, reps: range3.repsMin, sets: sets3.setsMin, rowReps: startRows(range3.repsMin), why }
+        if (policy === 'double') return { policy, kind: 'comeback', weight, reps: normalizeRepRange(cfg.reps || last.goal || 10, cfg.repsMin, repStep(cfg)).repsMin, why }
+        return { policy, kind: 'comeback', weight, reps: cfg.reps || undefined, why }
+      }
+    }
+  }
 
   // Epley deloads apply only to externally loaded rep work. Keep the prescribed target from the
   // session that stalled (falling back field-by-field to the current config), while the logged

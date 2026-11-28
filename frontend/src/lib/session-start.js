@@ -93,6 +93,10 @@ function carriedWarmups(st, cfg, routine, noProg) {
  * the exercise is planned in: its own history comes first (#216) and its policy applies.
  * `noProg` builds the routine's own numbers with no prescription, as an excluded routine does.
  */
+// "Ease back in after a break" (Settings, S.easeBack): the first session of an exercise after two
+// weeks or more away opens lighter (lib/progression.js comebackFactor). Off unless switched on.
+export const easeBackOn = S => S?.easeBack === true
+
 export function buildPlannedEntry(stored, cfg, routine, opts) {
   return inExUnit(stored, cfg, (st, c) => planEntry(st, c, routine, opts))
 }
@@ -104,7 +108,7 @@ function planEntry(stored, cfg, routine, { noProg = false } = {}) {
   const meaning = dbLoadFor(stored, cfg)
   const st = historyAs(stored, cfg.id, meaning)
   // `plan` is kept on the entry purely so the workout can explain the number it chose.
-  let plan = noProg ? { policy: 'off', kind: 'off' } : nextPrescription(st, cfg, routine)
+  let plan = noProg ? { policy: 'off', kind: 'off' } : nextPrescription(st, cfg, routine, { today: easeBackOn(stored) ? stored?.active?.d || todayISO() : undefined })
   // The warm-up ramp and the prescription snap to the exercise's own increment (1.25 kg
   // plates exist), not the unit default; a timed exercise's `inc` is seconds, so it keeps the
   // default for its optional load.
