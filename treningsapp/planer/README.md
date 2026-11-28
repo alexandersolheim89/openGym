@@ -20,7 +20,8 @@ foreslår appen neste manual. Første økt setter utgangspunktet, så vektene fy
 
 ## jobbgym-stang-manualer.opengym-plan.json
 
-Helkropp for treningsrommet på jobb, **kun stang og manualer** (pluss benk og knebøystativ).
+Helkropp for treningsrommet på jobb. Hovedøktene bruker **kun stang og manualer** (pluss benk og
+halvt stativ). Maskinene på jobb ligger med som alternativer og en egen variasjonsøkt.
 Mål: bli sterkere på grunnøvelsene og bygge muskler, 3 økter i uka på 45–55 min.
 Kjøres som rotasjon A → B → C, så en uke du bare rekker to økter, fortsetter du der du slapp.
 
@@ -39,3 +40,24 @@ Kjøres som rotasjon A → B → C, så en uke du bare rekker to økter, fortset
 - Pausene står i appen (3 min på de tunge, 2 min på mellomtunge, 60–90 s på supersettene).
 - Varm opp med 2–3 lette sett på første stangøvelse. Første økt setter utgangspunktet, så
   vektene fyller du inn selv.
+
+### Korte økter (25–30 min)
+
+For dager med dårlig tid. Samme øvelser som hovedøkta, færre sett, uten armene på slutten.
+Bruk den korte versjonen i stedet for den vanlige og fortsett rotasjonen som før. Vektene
+følger øvelsen, så progresjonen går videre.
+
+| Jobb A kort | | Jobb B kort | | Jobb C kort | |
+|---|---|---|---|---|---|
+| Knebøy (stang) | 3 × 5 | Markløft (stang) | 2 × 5 | Rumensk markløft (stang) | 3 × 6–10 |
+| Benkpress (stang) | 3 × 5 | Stående skulderpress (stang) | 3 × 6–8 | Benkpress manualer + roing stang | 3 × 8–12 |
+| Enarms roing + sidehev | 2 × 8–12 / 12–15 | Skråbenk + bakre skulder | 2 × 8–12 / 12–15 | | |
+
+### Maskiner
+
+- **Alternativer i hovedøktene:** er stativet eller benken opptatt, kan du bytte øvelsen i økta.
+  Knebøy og bulgarsk utfall → sittende beinpress, stangroing og enarms roing → kabelroing,
+  rumensk markløft → lårcurl, sidehev → sidehev i kabel, triceps → triceps-pushdown i kabel.
+- **Jobb M: Maskiner** (ca. 35 min) er en egen variasjonsøkt, for eksempel som fjerde økt eller
+  når du trenger en roligere uke: nedtrekk + beinpress, kabelroing + lårcurl, leggspark + triceps.
+  Nedtrekk er den eneste vertikale draøvelsen i planen, så den er fin å ta med av og til.
