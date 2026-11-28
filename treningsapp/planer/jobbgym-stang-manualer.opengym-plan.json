@@ -7,36 +7,37 @@
  "routines": [
   {
    "id": "r_jb_a",
-   "name": "Jobb A: Knebøy og benk",
+   "name": "Jobb A: Knebøy og roing",
    "emoji": "🏋️",
    "ex": [
     {
-     "id": "0043",
+     "id": "1760",
      "sets": 4,
-     "reps": 5,
-     "prog": "linear",
-     "inc": 2.5,
-     "restSec": 180,
-     "note": "Siste sett: stopp med 1-2 reps i reserve"
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "restSec": 120,
+     "note": "Én tung manual holdt mot brystet"
     },
     {
-     "id": "0025",
+     "id": "3017",
      "sets": 4,
-     "reps": 5,
-     "prog": "linear",
+     "reps": 8,
+     "repsMin": 6,
+     "prog": "double",
      "inc": 2.5,
-     "restSec": 150
+     "restSec": 120,
+     "note": "Stanga tilbake til gulvet mellom hver rep"
     },
     {
-     "id": "0292",
+     "id": "2982",
      "sets": 3,
      "reps": 12,
      "repsMin": 8,
      "prog": "double",
      "dbLoad": "each",
-     "side": true,
      "sg": "ja3",
-     "sgName": "Roing + sidehev",
+     "sgName": "Gulvpress + sidehev",
      "sgRest": 75
     },
     {
@@ -47,7 +48,7 @@
      "prog": "double",
      "dbLoad": "each",
      "sg": "ja3",
-     "sgName": "Roing + sidehev",
+     "sgName": "Gulvpress + sidehev",
      "sgRest": 75
     },
     {
@@ -76,23 +77,24 @@
      "note": "Hver rep fra gulvet, nøytral rygg"
     },
     {
-     "id": "1162",
+     "id": "0426",
      "sets": 4,
-     "reps": 8,
+     "reps": 10,
      "repsMin": 6,
      "prog": "double",
-     "inc": 2.5,
+     "dbLoad": "each",
      "restSec": 120
     },
     {
-     "id": "0314",
+     "id": "4295",
      "sets": 3,
      "reps": 12,
      "repsMin": 8,
      "prog": "double",
      "dbLoad": "each",
+     "side": true,
      "sg": "jb3",
-     "sgName": "Skråbenk + bakre skulder",
+     "sgName": "Utfall + bakre skulder",
      "sgRest": 75
     },
     {
@@ -103,15 +105,16 @@
      "prog": "double",
      "dbLoad": "each",
      "sg": "jb3",
-     "sgName": "Skråbenk + bakre skulder",
+     "sgName": "Utfall + bakre skulder",
      "sgRest": 75
     },
     {
-     "id": "2188",
+     "id": "0430",
      "sets": 2,
      "reps": 15,
      "repsMin": 10,
      "prog": "double",
+     "side": true,
      "restSec": 60
     }
    ]

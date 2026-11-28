@@ -20,19 +20,20 @@ foreslår appen neste manual. Første økt setter utgangspunktet, så vektene fy
 
 ## jobbgym-stang-manualer.opengym-plan.json
 
-Helkropp for treningsrommet på jobb, **kun stang og manualer** (pluss benk og knebøystativ).
-Mål: bli sterkere på grunnøvelsene og bygge muskler, 3 økter i uka på 45–55 min.
+Helkropp for treningsrommet på jobb. Jobb A og B bruker **kun stang og manualer**, uten benk
+eller stativ (pressene tas liggende på gulvet). Jobb C bruker i tillegg en benk.
+Mål: bli sterkere og bygge muskler, 3 økter i uka på 45–55 min.
 Kjøres som rotasjon A → B → C, så en uke du bare rekker to økter, fortsetter du der du slapp.
 
-| Jobb A: Knebøy og benk | | Jobb B: Markløft og press | | Jobb C: Hofte og rygg | |
+| Jobb A: Knebøy og roing | | Jobb B: Markløft og press | | Jobb C: Hofte og rygg (benk) | |
 |---|---|---|---|---|---|
-| Knebøy (stang) | 4 × 5 | Markløft (stang) | 3 × 5 | Rumensk markløft (stang) | 3 × 6–10 |
-| Benkpress (stang) | 4 × 5 | Stående skulderpress (stang) | 4 × 6–8 | Benkpress manualer + roing stang | 3 × 8–12 |
-| Enarms roing + sidehev (manualer) | 3 × 8–12 / 12–15 | Skråbenk + bakre skulder (manualer) | 3 × 8–12 / 12–15 | Bulgarsk utfall + tåhev (manualer) | 3 × 8–12 / 12–15 |
-| Hammercurl (manualer) | 2 × 10–15 | Triceps over hodet (manual) | 2 × 10–15 | Curl + liggende triceps (stang) | 2 × 10–15 |
+| Goblet squat (manual) | 4 × 8–12 | Markløft (stang) | 3 × 5 | Rumensk markløft (stang) | 3 × 6–10 |
+| Pendlay-roing (stang) | 4 × 6–8 | Stående skulderpress (manualer) | 4 × 6–10 | Benkpress manualer + roing stang | 3 × 8–12 |
+| Gulvpress + sidehev (manualer) | 3 × 8–12 / 12–15 | Utfall gående + bakre skulder (manualer) | 3 × 8–12 / 12–15 | Bulgarsk utfall + tåhev (manualer) | 3 × 8–12 / 12–15 |
+| Hammercurl (manualer) | 2 × 10–15 | Triceps over hodet, én arm (manual) | 2 × 10–15 | Curl + liggende triceps (stang) | 2 × 10–15 |
 
-- **Tunge stangøvelser** (knebøy, benk, markløft) går på lineær progresjon: klarer du alle
-  repsene, legger appen på 2,5 kg (5 kg i markløft) neste gang. Begynn lett nok til at du har
+- **Markløft** går på lineær progresjon: klarer du alle repsene, legger appen på 5 kg neste gang.
+  Begynn lett nok til at du har
   2–3 reps igjen i hvert sett de første ukene.
 - **Resten** går på double progression: klarer du toppen av rep-intervallet i alle sett, går
   du opp i vekt og starter nederst i intervallet igjen.
