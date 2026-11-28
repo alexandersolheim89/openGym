@@ -687,6 +687,12 @@ export default function Settings({ page = null, find = null, via = null, entryKe
               { value: 'routine', label: t('This routine'), subtitle: t('Your last session of the exercise in the same routine. Heavy day and light day stay apart.') },
               { value: 'any', label: t('Any workout'), subtitle: t('The last time you did the exercise, whichever routine it was in.') },
             ]} />
+          {/* lib/progression.js comebackFactor, wired in lib/session-start.js easeBackOn. Off by default. */}
+          <Row icon="arrowDown" iconTint="var(--mint)" title={t('Ease back in after a break')}
+            subtitle={t('Two weeks or more since you last did an exercise: start at 90% of last time, or 85% after four weeks.')}>
+            <Switch aria-label={t('Ease back in after a break')} checked={S.easeBack === true}
+              onChange={v => update(s => { s.easeBack = v })} />
+          </Row>
           <Row icon="stopwatch" iconTint="var(--orange)" title={t('Keep timing after target')}
             subtitle={t('Timed sets continue up to 15 extra minutes. Tap Done to log the actual duration.')}>
             <Switch aria-label={t('Keep timing after target')} checked={!!S.timedSetOvertime}
