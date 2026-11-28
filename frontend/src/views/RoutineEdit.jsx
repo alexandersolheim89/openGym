@@ -8,7 +8,7 @@ import { uid, exerciseNameText } from '../lib/format.js'
 import { t, exerciseNameFor, exerciseNameClass } from '../lib/i18n.js'
 import { supersetUnits, moveRoutineEntry, cleanupSg, exLine, pickedExerciseConfig } from '../lib/history.js'
 import { Thumb } from '../components/Media.jsx'
-import { glyphPicker, exercisePicker, exConfigSheet, confirmSheet, supersetSheet, printPlanSheet } from '../sheets.jsx'
+import { glyphPicker, exercisePicker, exConfigSheet, confirmSheet, supersetSheet, printPlanSheet, startFlow } from '../sheets.jsx'
 import { supersetMeta, setSupersetMeta } from '../lib/superset-meta.js'
 import { fmtRest } from '../lib/duration.js'
 import Icon from '../components/Icon.jsx'
@@ -565,6 +565,15 @@ export default function RoutineEdit() {
       </div>
     })}{reorder.drag && <div className="routine-drop-indicator" data-testid="routine-drop-indicator"
       aria-hidden="true" style={{ top: `${reorder.drag.indicatorTop}px` }} />}</div> : <div className="empty"><div className="ico"><Icon name="dumbbell" /></div>{t('No exercises yet. Add your first one!')}</div>}
+
+    {/* Opening a routine shows its exercises and targets without starting anything; this is
+        the one way to go from looking at it to doing it. With a session already running it
+        goes back to that session rather than starting a second one. */}
+    {r.ex.length > 0 && <div className="re-start" style={{ marginTop: 12 }}>
+      <Button variant="primary" icon="play" style={{ width: '100%' }}
+        onClick={() => { if (S.active) nav('/workout'); else startFlow([r.id]) }}>
+        {S.active ? t('Continue workout') : t('Start {0}', r.name)}</Button>
+    </div>}
 
     {/* Coverage of the routine as planned, so a gap shows up while you're building it
         rather than after a month of training around it. */}
