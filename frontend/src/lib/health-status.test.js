@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { METRICS, lastGarminAt, metricSeries, metricStatus, readiness, trainingWeeks, usualWeek } from './health-status.js'
+import { METRICS, activityDays, bmiOf, goalsOf, lastGarminAt, metricSeries, metricStatus, readiness, trainingWeeks, usualWeek } from './health-status.js'
 
 const TODAY = '2026-12-22'
 const dayAgo = n => { const x = new Date(TODAY + 'T12:00:00'); x.setDate(x.getDate() - n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}` }
@@ -50,6 +50,14 @@ describe('readiness', () => {
     const { gm_sleepscore: _, ...noScore } = NORMAL
     expect(readiness(state({ ...noScore, gm_sleep: 4 }), TODAY)).toEqual({ level: 'mixed', off: ['gm_sleep'] })
   })
+  it('counts yesterday\'s stress, but not on its own and not an older day\'s', () => {
+    const S = (stress, ago = 1) => ({ measurements: [...Array.from({ length: 14 }, (_, i) => entry(14 - i, { ...NORMAL, ...(14 - i > ago ? { gm_stress: 30 } : 14 - i === ago ? { gm_stress: stress } : {}) })), entry(0, { ...NORMAL, gm_stress: 90 })] })
+    expect(readiness(S(55), TODAY)).toEqual({ level: 'mixed', off: ['gm_stress'] })
+    expect(readiness(S(32), TODAY)).toEqual({ level: 'good', off: [] })
+    expect(readiness(S(55, 2), TODAY)).toEqual({ level: 'good', off: [] })
+    const noToday = S(55); noToday.measurements.pop()
+    expect(readiness(noToday, TODAY).level).toBe('none')
+  })
   it('says nothing about today from yesterday, or without a normal', () => {
     expect(readiness(state(null), TODAY).level).toBe('none')
     expect(readiness(state(NORMAL, 3), TODAY).level).toBe('learning')
@@ -61,6 +69,7 @@ describe('lastGarminAt', () => {
   it('is the newest entry that carries a Garmin number', () => {
     expect(lastGarminAt({ measurements: [entry(2, { gm_steps: 1 }, 500), entry(1, { grip: 40 }, 900)] })).toBe(500)
     expect(lastGarminAt({ measurements: [] })).toBeNull()
+    expect(lastGarminAt({ measurements: [entry(2, { gm_steps: 1 }, 500)], garmin: { at: 700 } })).toBe(700)
   })
 })
 
@@ -83,6 +92,38 @@ describe('training weeks', () => {
     expect(usualWeek(trainingWeeks([w(0, 90)], TODAY))).toBeNull()
     expect(usualWeek(trainingWeeks([], TODAY))).toBeNull()
   })
+})
+
+describe('activityDays', () => {
+  const at = (n, id, set) => ({ id: 'a' + n + id, d: dayAgo(n), start: 1000, end: 1000 + 30 * 60000, entries: [{ id, sets: [set] }] })
+  it('sums the minutes of each day, and the distance of runs only', () => {
+    const days = activityDays([at(0, '0685', { min: 30, speed: 10, done: true }), at(0, '2258', { min: 30, speed: 5, done: true }), at(27, '0025', { w: 60, r: 8, done: true }), at(28, '0025', { done: true })], TODAY)
+    expect(days).toHaveLength(28)
+    expect(days.at(-1)).toEqual({ d: TODAY, n: 2, min: 60, km: 5 })
+    expect(days[0]).toMatchObject({ d: dayAgo(27), n: 1, min: 30, km: 0 })
+  })
+})
+
+describe('goalsOf', () => {
+  // TODAY is a Tuesday
+  const S = { measurements: [entry(2, { gm_int: 100, gm_steps: 12000 }), entry(1, { gm_int: 40, gm_steps: 9000 }), entry(0, { gm_int: 20, gm_steps: 10000 })],
+    garmin: { d: TODAY, today: { steps: 10000 }, goals: { steps: 10000, intensity: 150 } } }
+  it('counts the day against the day, and intensity over the week', () => {
+    expect(goalsOf(S, TODAY)).toEqual([
+      { id: 'gm_steps', value: 10000, goal: 10000, hit: 2 },
+      { id: 'gm_int', value: 60, goal: 150, week: true, hit: null },
+    ])
+    expect(goalsOf({ ...S, weekStart: 0 }, TODAY)[1].value).toBe(160)
+  })
+  it('is empty for another day\'s detail and without any', () => {
+    expect(goalsOf({ ...S, garmin: { ...S.garmin, d: dayAgo(1) } }, TODAY)).toEqual([])
+    expect(goalsOf({}, TODAY)).toEqual([])
+  })
+})
+
+it('works out the BMI', () => {
+  expect(bmiOf(81, 180)).toBe(25)
+  expect(bmiOf(81, null)).toBeNull()
 })
 
 it('knows every field garmin-sync writes', () => {

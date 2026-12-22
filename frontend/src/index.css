@@ -2251,7 +2251,22 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 .health-s.off,.health-sync.stale{color:var(--orange-ink)}
 .health-s .icn{display:inline-block;vertical-align:-2px;margin-inline-end:4px}
 .health-sync{gap:6px;align-items:flex-start;margin-top:4px}
-.health-muscles{display:grid;gap:6px;margin-top:10px}
+.health-muscles,.health-list{display:grid;gap:6px;margin-top:10px}
+.health-now{font-size:26px;font-weight:600;letter-spacing:-.026em;line-height:1.1}
+.health-more{margin:0 0 12px}
+.health-svg{display:block;width:100%;margin-top:8px}
+.health-ax{display:flex;justify-content:space-between;font-size:var(--fs-caption);color:var(--label-2);margin:4px 0 6px}
+.health-goal{margin-bottom:14px}
+.health-goal .pbar i{background:var(--teal)}
+.health-list+.sstack{margin-top:14px}
+.health-bars{display:flex;gap:8px;height:96px;margin:10px 0 12px}
+.health-bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:var(--fs-caption);color:var(--label-2)}
+.health-bars i{width:100%;max-width:26px;border-radius:4px;background:var(--surface-3)}
+.health-bars div>i{flex:0 1 auto}
+.health-bars i.on{background:var(--teal)}
+.health-dots{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin-top:8px}
+.health-dots i{aspect-ratio:1;max-width:14px;border-radius:50%;background:var(--surface-3)}
+.health-dots i.on{background:var(--teal)}
 /* The week streak (components/Streak.jsx): the flame, best + freezes, the medals, the parties.
    Colours that carry meaning get a darker ink in the light theme, so a bar or a snowflake keeps
    3:1 against white where the system orange, green and cyan do not. --gold-ink is also every

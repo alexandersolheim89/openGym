@@ -2,10 +2,12 @@
 
 Siden **Health** samler dagsformen fra Garmin og treningen i openGym:
 
-- **Dagens råd** ut fra søvn, HRV, hvilepuls og Body Battery, sammenlignet med ditt eget snitt de
+- **Dagens råd** ut fra søvn, HRV, hvilepuls, Body Battery og gårsdagens stress, sammenlignet med ditt eget snitt de
   siste fire ukene. Det trengs minst sju dager med tall før siden har noe å sammenligne med.
+- **Dagen i detalj:** søvnfasene i natt, Body Battery og stress gjennom dagen, puls, kalorier, og skritt,
+  etasjer og intensitetsminutter mot målene dine i Garmin.
 - **Alle Garmin-tallene** med det som er vanlig for deg. Trykk på et tall for å se grafen.
-- **Trening siste 7 dager** mot en vanlig uke, i økter og minutter.
+- **Trening siste 7 dager** mot en vanlig uke, i økter og minutter, med aktive dager og løpte kilometer.
 - **Musklene** som ikke er restituert ennå, og når de er klare.
 - **Når det sist kom tall fra Garmin.** Står det en advarsel der, har klokka ikke synket, eller så
   har `garmin-sync` stoppet.
@@ -29,6 +31,7 @@ Etterpå bygges den på nytt av seg selv hver gang noe endres i `main`.
 ```bash
 cd ~/openGym && git pull && cd treningsapp
 echo 'OPENGYM_WEB_IMAGE=ghcr.io/alexandersolheim89/opengym-web:edge' >> .env
+sed -i 's/^SYNC_INTERVAL_MIN=30$/SYNC_INTERVAL_MIN=10/' .env
 docker compose pull web && docker compose up -d --build web garmin-sync
 ```
 

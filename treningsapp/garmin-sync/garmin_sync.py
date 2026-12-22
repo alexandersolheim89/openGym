@@ -30,7 +30,7 @@ from datetime import datetime, timedelta, timezone
 TOKENS = os.environ.get("GARMIN_TOKENS", "/tokens")
 OPENGYM_URL = os.environ.get("OPENGYM_URL", "http://api:3000").rstrip("/")
 OPENGYM_TOKEN = os.environ.get("GARMIN_SYNC_OPENGYM_TOKEN", "")
-INTERVAL_MIN = int(os.environ.get("SYNC_INTERVAL_MIN", "30"))
+INTERVAL_MIN = int(os.environ.get("SYNC_INTERVAL_MIN", "10"))
 FIRST_DAYS = int(os.environ.get("SYNC_FIRST_DAYS", "30"))
 LOOKBACK_DAYS = int(os.environ.get("SYNC_LOOKBACK_DAYS", "3"))
 STATE_FILE = os.path.join(TOKENS, "sync-state.json")
@@ -245,8 +245,26 @@ HEALTH_FIELDS = [
     ("gm_stress", "Stress (snitt)"),
     ("gm_steps", "Skritt"),
     ("gm_vo2", "VO2max"),
+    ("gm_ready", "Treningsberedskap"),
+    ("gm_resp", "Pustefrekvens natt"),
+    ("gm_spo2", "Oksygenmetning natt (%)"),
+    ("gm_deep", "Dyp søvn (timer)"),
+    ("gm_rem", "REM-søvn (timer)"),
+    ("gm_kcal", "Kalorier"),
+    ("gm_kcalact", "Aktive kalorier"),
+    ("gm_int", "Intensitetsminutter"),
+    ("gm_floors", "Etasjer"),
+    ("gm_fitage", "Kondisjonsalder"),
 ]
-HEALTH_DAYS = int(os.environ.get("HEALTH_DAYS", "2"))
+# Disse vises på Helse-siden, men er skrudd av i innsjekken for kroppsmål, så den ikke blir lang.
+# De lages først når klokka faktisk har levert et tall.
+PAGE_ONLY = {"gm_ready", "gm_resp", "gm_spo2", "gm_deep", "gm_rem", "gm_kcal", "gm_kcalact", "gm_int",
+             "gm_floors", "gm_fitage"}
+DECIMALS = {"gm_sleep", "gm_deep", "gm_rem", "gm_vo2", "gm_resp", "gm_fitage"}
+# Økes når det kommer nye felt: da hentes de siste FIRST_DAYS dagene én gang til, så grafene har historikk.
+HEALTH_VERSION = 2
+# Hver runde henter dagens tall. Dagene før tas med bare så ofte, for ikke å spørre Garmin unødig mye.
+FULL_EVERY_MIN = 30
 # openGyms innebygde kroppsmål. En ny dag får dem tomme, slik appen selv lager en innsjekk.
 MEASUREMENT_KEYS = ["neck", "shoulders", "chest", "waist", "hips", "abdomen", "upperArmLeft",
                     "upperArmRight", "forearmLeft", "forearmRight", "wristLeft", "wristRight",
@@ -268,19 +286,43 @@ def _first(*vals):
     return None
 
 
-def health_for_day(g, day):
-    """Dagsformen for én dag fra Garmin, som {felt-id: verdi}. Mangler et tall, er det utelatt."""
+def _dict(v):
+    return v if isinstance(v, dict) else {}
+
+
+def _hours(sec):
+    return round(sec / 3600, 1) if sec else None
+
+
+def health_for_day(g, day, raw=None):
+    """Dagsformen for én dag fra Garmin, som {felt-id: verdi}. Mangler et tall, er det utelatt.
+    `raw` får svarene fra Garmin, så detail_for_day slipper å hente dem en gang til."""
     out = {}
-    st = _try(g.get_stats, day) or {}
+    st = _dict(_try(g.get_stats, day))
     out["gm_rhr"] = _first(st.get("restingHeartRate"))
     out["gm_steps"] = _first(st.get("totalSteps"))
     out["gm_bb"] = _first(st.get("bodyBatteryAtWakeTime"), st.get("bodyBatteryHighestValue"))
     out["gm_stress"] = _first(st.get("averageStressLevel"))  # negativt når klokka mangler data
     hrv = _try(g.get_hrv_data, day) or {}
     out["gm_hrv"] = _first((hrv.get("hrvSummary") or {}).get("lastNightAvg"))
-    sl = (_try(g.get_sleep_data, day) or {}).get("dailySleepDTO") or {}
-    secs = _first(sl.get("sleepTimeSeconds"))
-    out["gm_sleep"] = round(secs / 3600, 1) if secs else None
+    sleep = _dict(_try(g.get_sleep_data, day))
+    sl = _dict(sleep.get("dailySleepDTO"))
+    out["gm_sleep"] = _hours(_first(sl.get("sleepTimeSeconds")))
+    out["gm_deep"] = _hours(_first(sl.get("deepSleepSeconds")))
+    out["gm_rem"] = _hours(_first(sl.get("remSleepSeconds")))
+    out["gm_resp"] = _first(sl.get("averageRespirationValue"))
+    out["gm_spo2"] = _first(sl.get("averageSpO2Value"))
+    out["gm_kcal"] = _first(st.get("totalKilocalories"))
+    out["gm_kcalact"] = _first(st.get("activeKilocalories"))
+    out["gm_floors"] = _first(st.get("floorsAscended"))
+    # Som i Garmin Connect teller harde minutter dobbelt.
+    out["gm_int"] = _first((_num(st.get("moderateIntensityMinutes")) or 0)
+                           + 2 * (_num(st.get("vigorousIntensityMinutes")) or 0))
+    ready = _try(g.get_morning_training_readiness, day)
+    out["gm_ready"] = _first(_dict(ready).get("score"))
+    out["gm_fitage"] = _first(_dict(_try(g.get_fitnessage_data, day)).get("fitnessAge"))
+    if raw is not None:
+        raw.update(stats=st, sleep=sleep)
     out["gm_sleepscore"] = _first(((sl.get("sleepScores") or {}).get("overall") or {}).get("value"))
     mm = _try(g.get_max_metrics, day)
     rows = mm if isinstance(mm, list) else [mm] if isinstance(mm, dict) else []
@@ -288,9 +330,109 @@ def health_for_day(g, day):
         gen = (r or {}).get("generic") or {}
         v = _first(gen.get("vo2MaxPreciseValue"), gen.get("vo2MaxValue"))
         if v:
-            out["gm_vo2"] = round(v, 1)
-    return {k: (round(v) if k in ("gm_rhr", "gm_steps", "gm_bb", "gm_sleepscore", "gm_hrv", "gm_stress") else v)
-            for k, v in out.items() if v is not None}
+            out["gm_vo2"] = v
+    return {k: (round(v, 1) if k in DECIMALS else round(v)) for k, v in out.items() if v is not None}
+
+
+def _epoch_min(gmt):
+    """Garmins GMT-tid («2026-12-22T01:15:00.0» eller ms) som hele minutter siden 1970."""
+    ms = _num(gmt)
+    if ms is not None:
+        return round(ms / 60000)
+    try:
+        return round(datetime.fromisoformat(str(gmt)[:19]).replace(tzinfo=timezone.utc).timestamp() / 60)
+    except ValueError:
+        return None
+
+
+def _curve(rows, col, step=10):
+    """[[minutt, verdi]] med ett snitt per `step` minutter. Negative verdier betyr at klokka ikke målte."""
+    buckets = {}
+    for r in rows or []:
+        if not isinstance(r, (list, tuple)) or len(r) < 2:
+            continue
+        at, v = _epoch_min(r[0]), _num(r[col(r)])
+        if at is not None and v is not None and v >= 0:
+            buckets.setdefault(at // step * step, []).append(v)
+    return [[at, round(sum(v) / len(v))] for at, v in sorted(buckets.items())]
+
+
+def _clean(d):
+    return {k: v for k, v in d.items() if v is not None and v != [] and v != {}}
+
+
+def detail_for_day(g, day, raw, height=None):
+    """Dagen i detalj til Helse-siden: kurver, søvnfaser, mål og tallene akkurat nå. Bare siste dag
+    lagres (state.garmin), og det klokka ikke leverer er utelatt. None når dagen er tom."""
+    st, sleep = raw.get("stats") or {}, raw.get("sleep") or {}
+    sl = _dict(sleep.get("dailySleepDTO"))
+    day_stress = _dict(_try(g.get_all_day_stress, day))
+    beats = [r for r in _dict(_try(g.get_heart_rates, day)).get("heartRateValues") or []
+             if isinstance(r, (list, tuple)) and len(r) > 1 and _num(r[1])]
+    # Body Battery-radene er [tid, status, nivå, versjon], og [tid, nivå] i eldre svar.
+    battery = _curve(day_stress.get("bodyBatteryValuesArray"), lambda r: 2 if len(r) > 2 else 1)
+
+    def whole(*vals):
+        v = _first(*vals)
+        return None if v is None else round(v)
+
+    def minutes(v):
+        n = _num(v)
+        return None if n is None or n < 0 else round(n / 60)
+
+    levels = []
+    for x in sleep.get("sleepLevels") or []:
+        a, b, stage = _epoch_min(_dict(x).get("startGMT")), _epoch_min(_dict(x).get("endGMT")), _num(_dict(x).get("activityLevel"))
+        if a is not None and b is not None and b > a and stage in (0, 1, 2, 3):  # dyp, lett, REM, våken
+            levels.append([a, b, int(stage)])
+    out = _clean({
+        "goals": _clean({"steps": whole(st.get("dailyStepGoal")), "floors": whole(st.get("userFloorsAscendedGoal")),
+                         "intensity": whole(st.get("intensityMinutesGoal"))}),
+        "today": _clean({"steps": whole(st.get("totalSteps")), "floors": whole(st.get("floorsAscended")),
+                         "kcal": whole(st.get("totalKilocalories")), "active": whole(st.get("activeKilocalories")),
+                         "resting": whole(st.get("bmrKilocalories"))}),
+        "bb": _clean({"now": whole(st.get("bodyBatteryMostRecentValue"), battery[-1][1] if battery else None),
+                      "charged": whole(st.get("bodyBatteryChargedValue")),
+                      "drained": whole(st.get("bodyBatteryDrainedValue")), "curve": battery}),
+        "stress": _clean({"avg": whole(st.get("averageStressLevel")), "rest": minutes(st.get("restStressDuration")),
+                          "low": minutes(st.get("lowStressDuration")), "medium": minutes(st.get("mediumStressDuration")),
+                          "high": minutes(st.get("highStressDuration")),
+                          "curve": _curve(day_stress.get("stressValuesArray"), lambda r: 1)}),
+        "sleep": _clean({"start": _epoch_min(sl.get("sleepStartTimestampGMT")),
+                         "end": _epoch_min(sl.get("sleepEndTimestampGMT")),
+                         "quality": _dict(_dict(sl.get("sleepScores")).get("overall")).get("qualifierKey"),
+                         "deep": minutes(sl.get("deepSleepSeconds")), "light": minutes(sl.get("lightSleepSeconds")),
+                         "rem": minutes(sl.get("remSleepSeconds")), "awake": minutes(sl.get("awakeSleepSeconds")),
+                         "levels": levels}) if _first(sl.get("sleepTimeSeconds")) else None,
+        "hr": {"now": round(_num(beats[-1][1])), "at": _epoch_min(beats[-1][0])} if beats else None,
+    })
+    if not any(k in out for k in ("today", "bb", "stress", "sleep", "hr")):
+        return None
+    if height:
+        out["height"] = height
+    return {"d": day, **out}
+
+
+def merge_detail(state, detail):
+    """Legger siste dags detaljer i profilen. Skriver bare når noe er nytt siden sist."""
+    if not detail:
+        return False
+    old = _dict(state.get("garmin"))
+    if detail["d"] < (old.get("d") or "") or {k: v for k, v in old.items() if k != "at"} == detail:
+        return False
+    now = int(time.time() * 1000)
+    state["garmin"] = {"at": now, **detail}
+    state["_ts"] = max(now, int(state.get("_ts") or 0) + 1)
+    return True
+
+
+def height_cm(g, st):
+    """Høyden fra Garmin-profilen (til BMI). Hentes én gang om dagen."""
+    today = datetime.now().date().isoformat()
+    if _dict(st.get("height")).get("d") != today:
+        cm = _first(_dict(_dict(_try(g.get_user_profile)).get("userData")).get("height"))
+        st["height"] = {"d": today, "cm": round(cm) if cm else None}
+    return st["height"]["cm"]
 
 
 def merge_health(state, days, created):
@@ -299,11 +441,12 @@ def merge_health(state, days, created):
     custom = state.get("customMeasurements") or []
     have = {c.get("id") for c in custom}
     fields = []
+    arrived = {k for vals in days.values() for k in vals}
     for fid, name in HEALTH_FIELDS:
         if fid in have:
             fields.append(fid)
-        elif fid not in created:
-            custom.append({"id": fid, "name": name, "enabled": True, "unit": "none"})
+        elif fid not in created and (fid not in PAGE_ONLY or fid in arrived):
+            custom.append({"id": fid, "name": name, "enabled": fid not in PAGE_ONLY, "unit": "none"})
             created.append(fid)
             fields.append(fid)
     state["customMeasurements"] = custom
@@ -443,7 +586,7 @@ def merge_into(state, workouts):
     return fresh
 
 
-def push(workouts, health=None, created=None, dry_run=False, weights=None):
+def push(workouts, health=None, created=None, dry_run=False, weights=None, detail=None):
     """Henter profilen, legger inn nye økter og dagsform, og lagrer. Prøver igjen ved konflikt."""
     st, got = og("GET", "/api/data")
     if st != 200:
@@ -456,9 +599,10 @@ def push(workouts, health=None, created=None, dry_run=False, weights=None):
         fresh = merge_into(state, workouts)
         days = merge_health(state, health or {}, made) if health else []
         wdays = merge_weights(state, weights) if weights else []
+        news = merge_detail(state, detail)
         if wdays:
             log(("VILLE LAGT INN" if dry_run else "Vekt fra Garmin:") + " " + ", ".join(wdays))
-        if dry_run or not (fresh or days or wdays):
+        if dry_run or not (fresh or days or wdays or news):
             return fresh, days, made
         body = {"state": state, "baseRev": got.get("rev") or 0}
         if isinstance(state.get("_wid"), str):
@@ -592,6 +736,7 @@ def sync_once(dry_run=False, days=None):
     if not OPENGYM_TOKEN:
         raise RuntimeError("GARMIN_SYNC_OPENGYM_TOKEN mangler i .env")
     st = load_state()
+    asked = bool(days)
     days = days or (LOOKBACK_DAYS if st.get("last_ok") else FIRST_DAYS)
     end = datetime.now().date()
     start = end - timedelta(days=days)
@@ -620,16 +765,25 @@ def sync_once(dry_run=False, days=None):
         else:
             k = (a.get("activityType") or {}).get("typeKey") or "ukjent"
             skipped[k] = skipped.get(k, 0) + 1
-    hdays = days if days else (HEALTH_DAYS if st.get("last_ok") else FIRST_DAYS)
-    health = {}
+    # En runde med dagens tall, og de siste dagene i tillegg hver halvtime (nattens søvn kan komme sent).
+    now = time.time()
+    behind = st.get("health_version") != HEALTH_VERSION
+    full = asked or behind or now - (_num(st.get("last_full")) or 0) >= FULL_EVERY_MIN * 60 - 30
+    hdays = max(days, FIRST_DAYS) if behind and not asked else days if full else 1
+    health, raw = {}, {}
     for i in range(hdays):
         d = (end - timedelta(days=i)).isoformat()
-        vals = health_for_day(g, d)
+        vals = health_for_day(g, d, raw if i == 0 else None)
         if vals:
             health[d] = vals
+    try:
+        detail = detail_for_day(g, end.isoformat(), raw, height_cm(g, st))
+    except Exception as e:  # et uventet svar her skal ikke stoppe økter og dagsform
+        detail = None
+        log("FEIL ved henting av dagens detaljer:", e)
     weights = weights_from_garmin(g, (end - timedelta(days=hdays - 1)).isoformat(), end.isoformat())
     fresh, hchanged, made = push(workouts, health, st.get("health_fields_created") or [], dry_run=dry_run,
-                                 weights=weights)
+                                 weights=weights, detail=detail)
     if dry_run and health:
         last = max(health)
         log(f"Dagsform {last}: " + ", ".join(f"{dict(HEALTH_FIELDS)[k]} {v}" for k, v in health[last].items()))
@@ -637,6 +791,10 @@ def sync_once(dry_run=False, days=None):
         log(("VILLE OPPDATERT" if dry_run else "Dagsform oppdatert for") + f" {len(hchanged)} dager")
     if not dry_run:
         st["health_fields_created"] = made
+        if full:
+            st["last_full"] = now
+        if behind and hdays >= FIRST_DAYS:
+            st["health_version"] = HEALTH_VERSION
     for w in fresh:
         log(("VILLE LAGT INN " if dry_run else "Lagt inn ") + f"{w['d']} {w['name']}: {w['note']}")
     log(f"{len(acts)} aktiviteter siste {days} dager, {len(fresh)} nye"

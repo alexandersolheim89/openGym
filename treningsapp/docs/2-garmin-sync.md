@@ -1,6 +1,6 @@
 # Steg 2: Garmin-synk
 
-`garmin-sync` er en liten tjeneste på serveren. Hver 30. minutt henter den nye aktiviteter fra
+`garmin-sync` er en liten tjeneste på serveren. Hvert 10. minutt henter den nye aktiviteter fra
 Garmin Connect og legger dem inn i openGym som økter, med tid, distanse, fart og puls.
 
 | Garmin | I openGym |
@@ -19,6 +19,11 @@ Garmin Connect og legger dem inn i openGym som økter, med tid, distanse, fart o
 hvilepuls, HRV natt, søvn (timer), søvnscore, Body Battery morgen, stress (snitt), skritt og VO2max. Bare
 Garmin-feltene endres, aldri mål du har lagt inn selv. Sletter du et av feltene i appen, lages
 det ikke igjen. Kroppsmål ligger under modulen **Body** (Settings → Modules).
+
+Til [Helse-siden](3-helseside.md) hentes også søvnfaser, treningsberedskap, pustefrekvens, oksygenmetning,
+kalorier, intensitetsminutter, etasjer og kondisjonsalder, når klokka leverer dem. De feltene er skrudd av i
+innsjekken for kroppsmål. Kurvene for Body Battery og stress, målene dine og høyden (til BMI) lagres
+bare for siste dag. Dagens tall hentes hver runde, de siste dagene hver halvtime.
 
 **Vekt** du legger inn på klokka eller i Garmin Connect havner i vektgrafen i openGym. Har du
 veid deg i openGym samme dag, vinner den, og en dag du har slettet i appen kommer ikke tilbake.
@@ -94,7 +99,7 @@ Tjenesten går videre i bakgrunnen og starter av seg selv når serveren starter.
 ## Øktene dine på klokka
 
 Rutinene i openGym (Hjemme A, Hjemme B, Express, Jobb …) lastes opp som styrkeøkter i Garmin
-Connect og sendes til klokka. Endrer du en rutine i appen, oppdateres økta innen 30 minutter;
+Connect og sendes til klokka. Endrer du en rutine i appen, oppdateres økta innen 10 minutter;
 sletter du den, forsvinner den fra Garmin.
 
 **På klokka:** Styrke → hold inne / Meny → **Økter** → velg økta. Klokka viser øvelse, reps og
