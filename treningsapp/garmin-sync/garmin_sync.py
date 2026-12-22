@@ -235,12 +235,14 @@ def to_workout(a, strength_sets=None, routines=None):
 # ---------------------------------------------------------------- dagsform
 
 # Garmin-tall som legges inn som egne felt under Kroppsmål i openGym (én innsjekk per dag).
+# Helsesiden (frontend/src/lib/health-status.js) leser de samme id-ene: endre begge steder.
 HEALTH_FIELDS = [
     ("gm_rhr", "Hvilepuls"),
     ("gm_hrv", "HRV natt (ms)"),
     ("gm_sleep", "Søvn (timer)"),
     ("gm_sleepscore", "Søvnscore"),
     ("gm_bb", "Body Battery morgen"),
+    ("gm_stress", "Stress (snitt)"),
     ("gm_steps", "Skritt"),
     ("gm_vo2", "VO2max"),
 ]
@@ -273,6 +275,7 @@ def health_for_day(g, day):
     out["gm_rhr"] = _first(st.get("restingHeartRate"))
     out["gm_steps"] = _first(st.get("totalSteps"))
     out["gm_bb"] = _first(st.get("bodyBatteryAtWakeTime"), st.get("bodyBatteryHighestValue"))
+    out["gm_stress"] = _first(st.get("averageStressLevel"))  # negativt når klokka mangler data
     hrv = _try(g.get_hrv_data, day) or {}
     out["gm_hrv"] = _first((hrv.get("hrvSummary") or {}).get("lastNightAvg"))
     sl = (_try(g.get_sleep_data, day) or {}).get("dailySleepDTO") or {}
@@ -286,7 +289,7 @@ def health_for_day(g, day):
         v = _first(gen.get("vo2MaxPreciseValue"), gen.get("vo2MaxValue"))
         if v:
             out["gm_vo2"] = round(v, 1)
-    return {k: (round(v) if k in ("gm_rhr", "gm_steps", "gm_bb", "gm_sleepscore", "gm_hrv") else v)
+    return {k: (round(v) if k in ("gm_rhr", "gm_steps", "gm_bb", "gm_sleepscore", "gm_hrv", "gm_stress") else v)
             for k, v in out.items() if v is not None}
 
 

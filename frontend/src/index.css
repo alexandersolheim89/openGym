@@ -2243,6 +2243,15 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 /* a tile that holds a count beside other counts (import summaries, the finish sheet, admin): the body size, not the headline figure */
 .tile .v.v-sm{font-size:var(--fs-body);letter-spacing:var(--ls-body)}
 .tile.tappable:active{background:var(--press-fill)}
+/* The Health page (views/HealthStatus.jsx): the Garmin tiles pick what the chart under them shows. */
+.health-tile{display:flex;flex-direction:column;align-items:flex-start;border:0;font:inherit;color:inherit;text-align:start;min-width:0}
+.health-tile.on{box-shadow:inset 0 0 0 2px var(--teal)}
+.health-u{font-size:var(--fs-footnote);font-weight:400;letter-spacing:0;color:var(--label-2)}
+.health-s{font-size:var(--fs-caption);color:var(--label-2);margin-top:4px;line-height:1.3}
+.health-s.off,.health-sync.stale{color:var(--orange-ink)}
+.health-s .icn{display:inline-block;vertical-align:-2px;margin-inline-end:4px}
+.health-sync{gap:6px;align-items:flex-start;margin-top:4px}
+.health-muscles{display:grid;gap:6px;margin-top:10px}
 /* The week streak (components/Streak.jsx): the flame, best + freezes, the medals, the parties.
    Colours that carry meaning get a darker ink in the light theme, so a bar or a snowflake keeps
    3:1 against white where the system orange, green and cyan do not. --gold-ink is also every

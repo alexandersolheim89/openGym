@@ -28,7 +28,7 @@ import BodyMap, { BodyMapLegend } from '../components/BodyMap.jsx'
 import { loadOfWeeklyPlan, loadOfWorkouts, muscleBalanceWindow, rankOf, MUSCLES, MUSCLE_NAME, musclesOf } from '../lib/muscles.js'
 import { fatigueOf, strengthOf, STRENGTH_FLOOR, LB_TO_KG } from '../lib/recovery.js'
 import { strengthExerciseRowsForMuscle } from '../lib/strength-exercises.js'
-import { fatigueStateOf, fatigueRecoveryMs, fmtRecoveryIn } from '../lib/recovery-view.js'
+import { FATIGUE_LEVELS, fatigueStateOf, fatigueRecoveryMs, fmtRecoveryIn } from '../lib/recovery-view.js'
 import { e1rmSeries, best1RM, formulaOf } from '../lib/onerm.js'
 import { currentDbLoad, workoutAs } from '../lib/dumbbells.js'
 import { maxRepsSeries } from '../lib/pyramid.js'
@@ -76,13 +76,7 @@ function latestMuscleTraining(workouts) {
   return latest
 }
 
-export const FATIGUE_LEVELS = [
-  { at: 0, level: 0 },
-  { at: 0.15, level: 1 },
-  { at: 0.25, level: 2 },
-  { at: 0.4, level: 3 },
-  { at: 0.55, level: 4, exclusive: true },
-]
+export { FATIGUE_LEVELS }
 
 export const STRENGTH_LEVELS = [
   { at: STRENGTH_FLOOR, level: 0 },
@@ -578,7 +572,7 @@ export default function Stats() {
   const hd = scaleName(kind)
   // Settings → Modules (lib/modules.js): a module switched off takes its parts of Stats with it.
   const on = id => isOn(S, id)
-  const effortOn = on('effort'), bodyOn = on('body'), motivationOn = on('motivation')
+  const effortOn = on('effort'), bodyOn = on('body'), motivationOn = on('motivation'), healthOn = on('health')
 
   const bwPts = S.bodyweight.filter(b => range === 0 || weighInAt(b) > now - range * 86400000)
     .map(b => ({ t: weighInAt(b), y: b.w, d: b.d }))
@@ -862,6 +856,7 @@ export default function Stats() {
       onClick={() => nav('/measurements')} />,
     bodyOn && (workouts.length > 0 || dayPhotosOf(S).length > 0) && <Row key="p" title={t('Progress photos')} accessory="chevron" className="stats-link" onClick={() => nav('/progress-photos')} />,
     workouts.length > 0 && <Row key="b" title={t('Structural balance')} subtitle={t('See which lift is holding back the rest.')} accessory="chevron" className="stats-link" onClick={() => nav('/structural-balance')} />,
+    healthOn && <Row key="h" title={t('Health')} subtitle={t('Garmin and your training in one place')} accessory="chevron" className="stats-link" onClick={() => nav('/health')} />,
     ...wrapped.map(y => <Row key={y} title={t('Your year')} value={y === thisYear ? t('So far') : String(y)} accessory="chevron"
       className="stats-link" onClick={() => openWrapped(y)} />),
   ].filter(Boolean)

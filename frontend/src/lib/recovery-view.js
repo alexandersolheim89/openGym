@@ -22,6 +22,15 @@ export function fatigueStateOf(value) {
 export const FATIGUE_READY_BELOW = 0.25
 export const FATIGUE_RECOVERING_BELOW = 0.5
 
+// The fatigue map's shades (components/BodyMap.jsx thresholds), for Stats and the Health page.
+export const FATIGUE_LEVELS = [
+  { at: 0, level: 0 },
+  { at: 0.15, level: 1 },
+  { at: 0.25, level: 2 },
+  { at: 0.4, level: 3 },
+  { at: 0.55, level: 4, exclusive: true },
+]
+
 /**
  * Milliseconds until a fatigued muscle drops back through the display bands,
  * assuming no new training. Exact, not simulated: after the last stimulus the

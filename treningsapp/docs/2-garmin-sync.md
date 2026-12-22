@@ -16,7 +16,7 @@ Garmin Connect og legger dem inn i openGym som økter, med tid, distanse, fart o
 | **Styrke** | «Styrkeøkt (Garmin)» med tid, puls og kalorier. Settene Garmin gjettet står i notatet, så de ikke gir feil rekorder. **Hoppes over** når du har logget en økt i openGym på samme tid. |
 
 **Dagsform** legges også inn hver dag, under **Kroppsmål** i openGym (egne felt med grafer):
-hvilepuls, HRV natt, søvn (timer), søvnscore, Body Battery morgen, skritt og VO2max. Bare
+hvilepuls, HRV natt, søvn (timer), søvnscore, Body Battery morgen, stress (snitt), skritt og VO2max. Bare
 Garmin-feltene endres, aldri mål du har lagt inn selv. Sletter du et av feltene i appen, lages
 det ikke igjen. Kroppsmål ligger under modulen **Body** (Settings → Modules).
 

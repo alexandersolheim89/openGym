@@ -3,8 +3,8 @@
 Treningsappen vår: [openGym](https://github.com/DuarteSantos8/openGym) på vår egen gratis server,
 koblet mot Garmin Venu 4 og iPhone.
 
-Alt vårt ligger i denne mappen. Resten av repoet er openGym slik det er hos utvikleren, så
-forken kan holdes oppdatert med *Sync fork* på GitHub uten konflikter.
+Det meste vårt ligger i denne mappen. Helsesiden og noen andre endringer ligger i `frontend/`, så
+*Sync fork* på GitHub kan gi konflikter som må løses først.
 
 ## Mål
 
@@ -29,8 +29,8 @@ forken kan holdes oppdatert med *Sync fork* på GitHub uten konflikter.
                  Garmin Connect ◄──► Venu 4
 ```
 
-openGym kjører uendret fra de ferdige imagene, så vi får oppdateringene til utvikleren gratis.
-Alt vi lager selv ligger i `garmin-sync`.
+openGym kjører fra de ferdige imagene til utvikleren, bortsett fra nettsiden når
+`OPENGYM_WEB_IMAGE` er satt: da er den bygd fra denne forken, med helsesiden.
 
 ## Status
 
@@ -40,6 +40,8 @@ Alt vi lager selv ligger i `garmin-sync`.
 - [ ] **Steg 3: openGym → Garmin.** Rutiner fra openGym lastes opp som styrkeøkter i Garmin Connect
       og legges i kalenderen, så de ligger klare på klokka. Krever en tabell som kobler
       openGym-øvelser til Garmin-øvelser.
+- [ ] **Steg 4: Helsesiden.** Dagsform fra Garmin og treningen samlet på én side. Se
+      [docs/3-helseside.md](docs/3-helseside.md).
 - [ ] **Senere:** openGym sin egen klokkeapp for Venu 4 (`frontend/garmin` hos openGym). Den
       venter på at koblingen mot klokka blir ferdig i iPhone-appen.
 
