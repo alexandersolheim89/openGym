@@ -61,7 +61,7 @@ services:
     environment:
       - OPENGYM_URL=http://api:3000
       - GARMIN_SYNC_OPENGYM_TOKEN=${GARMIN_SYNC_OPENGYM_TOKEN:-}
-      - SYNC_INTERVAL_MIN=${SYNC_INTERVAL_MIN:-30}
+      - SYNC_INTERVAL_MIN=${SYNC_INTERVAL_MIN:-10}
       - PUSH_TO_GARMIN=${PUSH_TO_GARMIN:-1}
       - OPENGYM_LIB=/opengym-src/lib
       - TZ=${TZ:-Europe/Oslo}
