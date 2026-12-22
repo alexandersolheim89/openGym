@@ -776,7 +776,11 @@ def sync_once(dry_run=False, days=None):
         vals = health_for_day(g, d, raw if i == 0 else None)
         if vals:
             health[d] = vals
-    detail = detail_for_day(g, end.isoformat(), raw, height_cm(g, st))
+    try:
+        detail = detail_for_day(g, end.isoformat(), raw, height_cm(g, st))
+    except Exception as e:  # et uventet svar her skal ikke stoppe økter og dagsform
+        detail = None
+        log("FEIL ved henting av dagens detaljer:", e)
     weights = weights_from_garmin(g, (end - timedelta(days=hdays - 1)).isoformat(), end.isoformat())
     fresh, hchanged, made = push(workouts, health, st.get("health_fields_created") or [], dry_run=dry_run,
                                  weights=weights, detail=detail)
