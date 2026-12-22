@@ -1,7 +1,8 @@
 name: treningsapp
 
-# openGym (https://github.com/DuarteSantos8/openGym) kjører uendret fra de ferdige imagene,
-# med Caddy foran for automatisk HTTPS. Garmin-synken kommer som en egen tjeneste senere.
+# openGym (https://github.com/DuarteSantos8/openGym) kjører fra de ferdige imagene, med Caddy
+# foran for automatisk HTTPS. Nettsiden kan byttes til vår egen versjon, med helsesiden, ved å
+# sette OPENGYM_WEB_IMAGE i .env (docs/3-helseside.md).
 #
 # Oppdatere: docker compose pull && docker compose up -d
 
@@ -21,7 +22,7 @@ services:
 
   # openGym sin nettside (nginx). Ingen åpne porter: bare Caddy snakker med den.
   web:
-    image: ghcr.io/duartesantos8/opengym-web:latest
+    image: ${OPENGYM_WEB_IMAGE:-ghcr.io/duartesantos8/opengym-web:latest}
     restart: unless-stopped
     depends_on:
       - api
