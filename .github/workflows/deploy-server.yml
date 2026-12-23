@@ -31,7 +31,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      SERVER: ubuntu@79.76.57.22
+      # Navnet, ikke IP-adressen: den endrer seg hvis serveren lages på nytt, og DuckDNS følger med.
+      SERVER: ubuntu@solheim-trening.duckdns.org
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Gjør nøkkelen klar
