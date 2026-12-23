@@ -28,6 +28,8 @@ Etterpå bygges den på nytt av seg selv hver gang noe endres i `main`.
 
 ## 2. Bytt nettsiden på serveren
 
+Enklest er å la GitHub gjøre dette og steg 3: [4-utlegging.md](4-utlegging.md). For hånd på serveren:
+
 ```bash
 cd ~/openGym && git pull && cd treningsapp
 echo 'OPENGYM_WEB_IMAGE=ghcr.io/alexandersolheim89/opengym-web:edge' >> .env

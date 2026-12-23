@@ -42,6 +42,7 @@ openGym kjører fra de ferdige imagene til utvikleren, bortsett fra nettsiden n�
       openGym-øvelser til Garmin-øvelser.
 - [ ] **Steg 4: Helsesiden.** Dagsform fra Garmin og treningen samlet på én side. Se
       [docs/3-helseside.md](docs/3-helseside.md).
+- [ ] **Steg 5:** Oppdatere serveren fra GitHub, uten Terminal: [docs/4-utlegging.md](docs/4-utlegging.md).
 - [ ] **Senere:** openGym sin egen klokkeapp for Venu 4 (`frontend/garmin` hos openGym). Den
       venter på at koblingen mot klokka blir ferdig i iPhone-appen.
 

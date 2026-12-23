@@ -1,0 +1,62 @@
+# Legger ut treningsapp/ på Alexanders server over SSH, startet for hånd (treningsapp/docs/4-utlegging.md).
+#
+# «sjekk» leser bare tilstanden. «legg-ut» henter main og starter nettsiden og garmin-sync på nytt.
+#
+# Repoet er offentlig, og det er loggene her også. Skriptene skriver derfor aldri ut .env, logglinjer
+# fra tjenestene eller tall fra Garmin, bare om ting virker.
+#
+# Trenger én hemmelighet, SERVER_SSH_KEY: innholdet i nøkkelfilen til serveren. Den gir full tilgang
+# til serveren, så den brukes bare her, og bare fra main.
+name: Legg ut på serveren
+
+on:
+  workflow_dispatch:
+    inputs:
+      oppgave:
+        description: Hva skal gjøres?
+        type: choice
+        options: [sjekk, legg-ut]
+        default: sjekk
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-server
+  cancel-in-progress: false
+
+jobs:
+  server:
+    if: github.repository == 'alexandersolheim89/openGym' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SERVER: ubuntu@79.76.57.22
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Gjør nøkkelen klar
+        env:
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          if [ -z "$SERVER_SSH_KEY" ]; then echo "::error::Hemmeligheten SERVER_SSH_KEY mangler."; exit 1; fi
+          umask 077; mkdir -p ~/.ssh
+          printf '%s\n' "$SERVER_SSH_KEY" | tr -d '\r' > ~/.ssh/server
+          if ! ssh-keygen -y -P '' -f ~/.ssh/server > /dev/null 2>&1; then
+            echo "::error::SERVER_SSH_KEY er ikke en hel, privat nøkkel. Lim inn alt i .key-filen, også BEGIN- og END-linjene (ikke .pub-filen)."; exit 1
+          fi
+          # Serverens egen nøkkel låses når den ligger i repoet. Før det godtas den første gang og vises.
+          if [ -s treningsapp/scripts/server-known-hosts ]; then cp treningsapp/scripts/server-known-hosts ~/.ssh/known_hosts; fi
+      - name: Kjør på serveren
+        env:
+          OPPGAVE: ${{ inputs.oppgave }}
+        run: |
+          strict=yes; [ -s ~/.ssh/known_hosts ] || strict=accept-new
+          case "$OPPGAVE" in sjekk|legg-ut) ;; *) exit 1 ;; esac
+          ssh -i ~/.ssh/server -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 \
+            -o StrictHostKeyChecking=$strict -o HashKnownHosts=no "$SERVER" "bash -s -- $OPPGAVE" < treningsapp/scripts/server.sh
+      - name: Vis serverens offentlige nøkkel
+        if: always()
+        run: cat ~/.ssh/known_hosts 2>/dev/null || true
+      - name: Slett nøkkelen
+        if: always()
+        run: rm -f ~/.ssh/server
