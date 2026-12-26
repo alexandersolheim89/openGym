@@ -1,0 +1,279 @@
+{
+ "opengym_plan": 1,
+ "exported": "2026-12-26",
+ "name": "Jobb over- og underkropp",
+ "unit": "kg",
+ "week": {},
+ "routines": [
+  {
+   "id": "r_jo1",
+   "name": "Jobb overkropp 1: Benk og roing",
+   "emoji": "🏋️",
+   "ex": [
+    {
+     "id": "0025",
+     "sets": 3,
+     "reps": 5,
+     "prog": "linear",
+     "inc": 2.5,
+     "restSec": 150
+    },
+    {
+     "id": "3017",
+     "sets": 3,
+     "reps": 8,
+     "repsMin": 6,
+     "prog": "double",
+     "inc": 2.5,
+     "restSec": 120
+    },
+    {
+     "id": "0405",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "jo1a",
+     "sgName": "Skulder + bakre skulder",
+     "sgRest": 75
+    },
+    {
+     "id": "0378",
+     "sets": 3,
+     "reps": 15,
+     "repsMin": 12,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "jo1a",
+     "sgName": "Skulder + bakre skulder",
+     "sgRest": 75
+    },
+    {
+     "id": "0313",
+     "sets": 2,
+     "reps": 15,
+     "repsMin": 10,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "jo1b",
+     "sgName": "Armer",
+     "sgRest": 60
+    },
+    {
+     "id": "2188",
+     "sets": 2,
+     "reps": 15,
+     "repsMin": 10,
+     "prog": "double",
+     "sg": "jo1b",
+     "sgName": "Armer",
+     "sgRest": 60
+    }
+   ]
+  },
+  {
+   "id": "r_ju1",
+   "name": "Jobb underkropp 1: Knebøy",
+   "emoji": "🦵",
+   "ex": [
+    {
+     "id": "0043",
+     "sets": 3,
+     "reps": 5,
+     "prog": "linear",
+     "inc": 2.5,
+     "restSec": 180,
+     "note": "Siste sett: stopp med 1-2 reps i reserve"
+    },
+    {
+     "id": "0085",
+     "sets": 3,
+     "reps": 10,
+     "repsMin": 6,
+     "prog": "double",
+     "inc": 5,
+     "restSec": 120
+    },
+    {
+     "id": "0381",
+     "sets": 2,
+     "reps": 24,
+     "repsMin": 16,
+     "prog": "double",
+     "dbLoad": "each",
+     "side": true,
+     "sg": "ju1a",
+     "sgName": "Utfall + tåhev",
+     "sgRest": 75
+    },
+    {
+     "id": "0417",
+     "sets": 2,
+     "reps": 15,
+     "repsMin": 12,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "ju1a",
+     "sgName": "Utfall + tåhev",
+     "sgRest": 75
+    },
+    {
+     "id": "0463",
+     "sets": 2,
+     "mode": "time",
+     "sec": 40,
+     "restSec": 45
+    }
+   ]
+  },
+  {
+   "id": "r_jo2",
+   "name": "Jobb overkropp 2: Press",
+   "emoji": "💪",
+   "ex": [
+    {
+     "id": "1162",
+     "sets": 3,
+     "reps": 8,
+     "repsMin": 6,
+     "prog": "double",
+     "inc": 2.5,
+     "restSec": 120
+    },
+    {
+     "id": "0314",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "jo2a",
+     "sgName": "Skråbenk + roing",
+     "sgRest": 90
+    },
+    {
+     "id": "0027",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "inc": 2.5,
+     "sg": "jo2a",
+     "sgName": "Skråbenk + roing",
+     "sgRest": 90
+    },
+    {
+     "id": "0334",
+     "sets": 3,
+     "reps": 15,
+     "repsMin": 12,
+     "prog": "double",
+     "dbLoad": "each",
+     "restSec": 60
+    },
+    {
+     "id": "0031",
+     "sets": 2,
+     "reps": 15,
+     "repsMin": 10,
+     "prog": "double",
+     "inc": 2.5,
+     "sg": "jo2b",
+     "sgName": "Armer",
+     "sgRest": 60
+    },
+    {
+     "id": "0061",
+     "sets": 2,
+     "reps": 15,
+     "repsMin": 10,
+     "prog": "double",
+     "inc": 2.5,
+     "sg": "jo2b",
+     "sgName": "Armer",
+     "sgRest": 60
+    }
+   ]
+  },
+  {
+   "id": "r_ju2",
+   "name": "Jobb underkropp 2: Markløft",
+   "emoji": "🔥",
+   "ex": [
+    {
+     "id": "0032",
+     "sets": 3,
+     "reps": 5,
+     "prog": "linear",
+     "inc": 5,
+     "restSec": 180,
+     "note": "Hver rep fra gulvet, nøytral rygg"
+    },
+    {
+     "id": "0042",
+     "sets": 3,
+     "reps": 8,
+     "repsMin": 6,
+     "prog": "double",
+     "inc": 2.5,
+     "restSec": 120,
+     "subs": [
+      "1760"
+     ]
+    },
+    {
+     "id": "1060",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "inc": 5,
+     "restSec": 90
+    },
+    {
+     "id": "0715",
+     "sets": 2,
+     "mode": "time",
+     "sec": 30,
+     "side": true,
+     "restSec": 45
+    }
+   ]
+  }
+ ],
+ "customEx": [],
+ "programme_fmt": 1,
+ "programmes": [
+  {
+   "id": "p_jobb_over_under",
+   "name": "Jobb over- og underkropp",
+   "weeks": [
+    {
+     "rpe": 6
+    },
+    {
+     "rpe": 7
+    },
+    {
+     "rpe": 7
+    },
+    {
+     "rpe": 8
+    },
+    {
+     "rpe": 8
+    },
+    {
+     "deload": true
+    }
+   ],
+   "sequence": [
+    "r_jo1",
+    "r_ju1",
+    "r_jo2",
+    "r_ju2"
+   ]
+  }
+ ]
+}
