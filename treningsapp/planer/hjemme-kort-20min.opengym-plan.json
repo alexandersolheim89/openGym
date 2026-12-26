@@ -1,0 +1,171 @@
+{
+ "opengym_plan": 1,
+ "exported": "2026-12-26",
+ "name": "Hjemme kort 20 min",
+ "unit": "kg",
+ "week": {},
+ "routines": [
+  {
+   "id": "r_hk1",
+   "name": "Hjemme kort 1: Kettlebell",
+   "emoji": "⏱️",
+   "ex": [
+    {
+     "id": "0534",
+     "sets": 3,
+     "reps": 12,
+     "note": "12 eller 16 kg",
+     "sg": "hk1a",
+     "sgName": "Kettlebell-runde",
+     "sgRest": 60
+    },
+    {
+     "id": "0541",
+     "sets": 3,
+     "reps": 20,
+     "side": true,
+     "note": "16 kg",
+     "sg": "hk1a",
+     "sgName": "Kettlebell-runde",
+     "sgRest": 60
+    },
+    {
+     "id": "0549",
+     "sets": 3,
+     "reps": 15,
+     "note": "12 eller 16 kg, eksplosivt fra hofta",
+     "sg": "hk1a",
+     "sgName": "Kettlebell-runde",
+     "sgRest": 60
+    },
+    {
+     "id": "0276",
+     "sets": 2,
+     "reps": 10,
+     "restSec": 45,
+     "note": "10 per side, rolig"
+    }
+   ]
+  },
+  {
+   "id": "r_hk2",
+   "name": "Hjemme kort 2: Manualer",
+   "emoji": "⏱️",
+   "ex": [
+    {
+     "id": "0289",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "hk2a",
+     "sgName": "Benk + roing",
+     "sgRest": 60
+    },
+    {
+     "id": "0293",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "hk2a",
+     "sgName": "Benk + roing",
+     "sgRest": 60
+    },
+    {
+     "id": "1459",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "hk2b",
+     "sgName": "Hofte + press",
+     "sgRest": 60
+    },
+    {
+     "id": "0426",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "hk2b",
+     "sgName": "Hofte + press",
+     "sgRest": 60
+    }
+   ]
+  },
+  {
+   "id": "r_hk3",
+   "name": "Hjemme kort 3: Uten utstyr",
+   "emoji": "⏱️",
+   "ex": [
+    {
+     "id": "3948",
+     "sets": 3,
+     "reps": 15,
+     "sg": "hk3a",
+     "sgName": "Kroppsvekt-runde",
+     "sgRest": 60
+    },
+    {
+     "id": "0662",
+     "sets": 3,
+     "reps": 10,
+     "note": "Stopp når du har 1-2 reps igjen. For tungt? Ha hendene på benken",
+     "sg": "hk3a",
+     "sgName": "Kroppsvekt-runde",
+     "sgRest": 60
+    },
+    {
+     "id": "2471",
+     "sets": 3,
+     "reps": 15,
+     "note": "Hold 1 sekund på toppen",
+     "sg": "hk3a",
+     "sgName": "Kroppsvekt-runde",
+     "sgRest": 60
+    },
+    {
+     "id": "0463",
+     "sets": 3,
+     "mode": "time",
+     "sec": 30,
+     "sg": "hk3a",
+     "sgName": "Kroppsvekt-runde",
+     "sgRest": 60
+    }
+   ]
+  }
+ ],
+ "customEx": [],
+ "programme_fmt": 1,
+ "programmes": [
+  {
+   "id": "p_hjemme_kort_20min",
+   "name": "Hjemme kort 20 min",
+   "weeks": [
+    {
+     "rpe": 6
+    },
+    {
+     "rpe": 6
+    },
+    {
+     "rpe": 7
+    },
+    {
+     "rpe": 7
+    }
+   ],
+   "sequence": [
+    "r_hk1",
+    "r_hk2",
+    "r_hk3"
+   ]
+  }
+ ]
+}

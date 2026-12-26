@@ -1,0 +1,304 @@
+{
+ "opengym_plan": 1,
+ "exported": "2026-12-26",
+ "name": "Hjemme over- og underkropp",
+ "unit": "kg",
+ "week": {},
+ "routines": [
+  {
+   "id": "r_ho1",
+   "name": "Hjemme overkropp 1",
+   "emoji": "💪",
+   "ex": [
+    {
+     "id": "0289",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "ho1a",
+     "sgName": "Benk + roing",
+     "sgRest": 90
+    },
+    {
+     "id": "0292",
+     "sets": 3,
+     "reps": 24,
+     "repsMin": 16,
+     "prog": "double",
+     "dbLoad": "each",
+     "side": true,
+     "sg": "ho1a",
+     "sgName": "Benk + roing",
+     "sgRest": 90
+    },
+    {
+     "id": "0405",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "ho1b",
+     "sgName": "Skulder + bakre skulder",
+     "sgRest": 75
+    },
+    {
+     "id": "0378",
+     "sets": 3,
+     "reps": 15,
+     "repsMin": 12,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "ho1b",
+     "sgName": "Skulder + bakre skulder",
+     "sgRest": 75
+    },
+    {
+     "id": "0294",
+     "sets": 2,
+     "reps": 15,
+     "repsMin": 10,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "ho1c",
+     "sgName": "Armer",
+     "sgRest": 60
+    },
+    {
+     "id": "2188",
+     "sets": 2,
+     "reps": 15,
+     "repsMin": 10,
+     "prog": "double",
+     "sg": "ho1c",
+     "sgName": "Armer",
+     "sgRest": 60
+    }
+   ]
+  },
+  {
+   "id": "r_hu1",
+   "name": "Hjemme underkropp 1",
+   "emoji": "🦵",
+   "ex": [
+    {
+     "id": "1760",
+     "sets": 3,
+     "reps": 15,
+     "repsMin": 10,
+     "prog": "double",
+     "note": "Senk rolig, 3 sekunder ned",
+     "sg": "hu1a",
+     "sgName": "Knebøy + hofte",
+     "sgRest": 90
+    },
+    {
+     "id": "1459",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "hu1a",
+     "sgName": "Knebøy + hofte",
+     "sgRest": 90
+    },
+    {
+     "id": "0381",
+     "sets": 3,
+     "reps": 24,
+     "repsMin": 16,
+     "prog": "double",
+     "dbLoad": "each",
+     "side": true,
+     "sg": "hu1b",
+     "sgName": "Utfall + tåhev",
+     "sgRest": 75
+    },
+    {
+     "id": "0417",
+     "sets": 3,
+     "reps": 20,
+     "repsMin": 12,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "hu1b",
+     "sgName": "Utfall + tåhev",
+     "sgRest": 75
+    },
+    {
+     "id": "0463",
+     "sets": 3,
+     "mode": "time",
+     "sec": 30,
+     "restSec": 45
+    }
+   ]
+  },
+  {
+   "id": "r_ho2",
+   "name": "Hjemme overkropp 2",
+   "emoji": "💪",
+   "ex": [
+    {
+     "id": "0314",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 8,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "ho2a",
+     "sgName": "Skråbenk + roing",
+     "sgRest": 90
+    },
+    {
+     "id": "5661",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 10,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "ho2a",
+     "sgName": "Skråbenk + roing",
+     "sgRest": 90
+    },
+    {
+     "id": "0334",
+     "sets": 3,
+     "reps": 15,
+     "repsMin": 12,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "ho2b",
+     "sgName": "Sidehev + pullover",
+     "sgRest": 75
+    },
+    {
+     "id": "0375",
+     "sets": 3,
+     "reps": 12,
+     "repsMin": 10,
+     "prog": "double",
+     "sg": "ho2b",
+     "sgName": "Sidehev + pullover",
+     "sgRest": 75
+    },
+    {
+     "id": "0313",
+     "sets": 2,
+     "reps": 15,
+     "repsMin": 10,
+     "prog": "double",
+     "dbLoad": "each",
+     "sg": "ho2c",
+     "sgName": "Hammercurl + push-ups",
+     "sgRest": 60
+    },
+    {
+     "id": "0662",
+     "sets": 2,
+     "reps": 12,
+     "note": "Stopp når du har 1-2 reps igjen",
+     "sg": "ho2c",
+     "sgName": "Hammercurl + push-ups",
+     "sgRest": 60
+    }
+   ]
+  },
+  {
+   "id": "r_hu2",
+   "name": "Hjemme underkropp 2",
+   "emoji": "🔥",
+   "ex": [
+    {
+     "id": "2290",
+     "sets": 3,
+     "reps": 24,
+     "repsMin": 16,
+     "prog": "double",
+     "dbLoad": "each",
+     "side": true,
+     "sg": "hu2a",
+     "sgName": "Utfall + swing",
+     "sgRest": 90
+    },
+    {
+     "id": "0549",
+     "sets": 3,
+     "reps": 15,
+     "note": "16 kg, eksplosivt fra hofta",
+     "sg": "hu2a",
+     "sgName": "Utfall + swing",
+     "sgRest": 90
+    },
+    {
+     "id": "1757",
+     "sets": 3,
+     "reps": 24,
+     "repsMin": 16,
+     "prog": "double",
+     "side": true,
+     "note": "Lett vekt først, balansen kommer etter hvert",
+     "sg": "hu2b",
+     "sgName": "Ett bein + tåhev",
+     "sgRest": 75
+    },
+    {
+     "id": "0409",
+     "sets": 3,
+     "reps": 30,
+     "repsMin": 20,
+     "prog": "double",
+     "side": true,
+     "sg": "hu2b",
+     "sgName": "Ett bein + tåhev",
+     "sgRest": 75
+    },
+    {
+     "id": "0715",
+     "sets": 2,
+     "mode": "time",
+     "sec": 25,
+     "side": true,
+     "restSec": 45
+    }
+   ]
+  }
+ ],
+ "customEx": [],
+ "programme_fmt": 1,
+ "programmes": [
+  {
+   "id": "p_hjemme_over_under",
+   "name": "Hjemme over- og underkropp",
+   "weeks": [
+    {
+     "rpe": 6
+    },
+    {
+     "rpe": 7
+    },
+    {
+     "rpe": 7
+    },
+    {
+     "rpe": 8
+    },
+    {
+     "rpe": 8
+    },
+    {
+     "deload": true
+    }
+   ],
+   "sequence": [
+    "r_ho1",
+    "r_hu1",
+    "r_ho2",
+    "r_hu2"
+   ]
+  }
+ ]
+}
